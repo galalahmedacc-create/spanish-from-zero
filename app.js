@@ -473,6 +473,7 @@
   function go(next) {
     stack.push(view);
     view = next;
+    try { history.pushState({ d: stack.length }, ''); } catch (e) {}
     render();
   }
   function back() {
