@@ -38,6 +38,10 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+  function N(v) {
+    return String(v).replace(/[0-9]/g, function (d) { return AR_DIGITS[+d]; });
+  }
   function shuffle(a) {
     var arr = a.slice();
     for (var i = arr.length - 1; i > 0; i--) {
@@ -96,18 +100,6 @@
       done += doneCount(lv);
     });
     return total ? Math.round((done / total) * 100) : 0;
-  }
-  var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
-  function localizeDigits(root) {
-    if (!root) return;
-    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
-    var nodes = [], n;
-    while ((n = walker.nextNode())) nodes.push(n);
-    nodes.forEach(function (t) {
-      if (/[0-9]/.test(t.nodeValue)) {
-        t.nodeValue = t.nodeValue.replace(/[0-9]/g, function (d) { return AR_DIGITS[+d]; });
-      }
-    });
   }
   function toast(msg) {
     var el = document.getElementById('toast');
@@ -180,7 +172,7 @@
     h += '<h1>ابدأ من الصفر، خطوة كل يوم</h1>';
     h += '<p>مسار مرتب على مستويات أوروبية (A1 ← C2): كل درس كلمات جديدة، قاعدة واحدة بالأمثلة، وتمارين قصيرة. مفيش مستوى بيفتح غير لما تعدّي اللي قبله.</p>';
     h += '<div class="hero-tags"><span class="pill">دروس قصيرة</span><span class="pill yellow">نطق مسموع</span><span class="pill green">تقدمك محفوظ</span></div>';
-    h += '<div class="progress-wrap"><div class="progress-meta"><span>تقدمك في الكورس</span><span>' + pct + '%</span></div><div class="bar"><i style="width:' + pct + '%"></i></div></div>';
+    h += '<div class="progress-wrap"><div class="progress-meta"><span>تقدمك في الكورس</span><span>' + N(pct) + '٪</span></div><div class="bar"><i style="width:' + pct + '%"></i></div></div>';
 
     if (nl) {
       h += '<button class="btn btn-primary btn-block" data-act="lesson" data-level="' + lv.id + '" data-lesson="' + nl.id + '">' +
@@ -206,7 +198,7 @@
       if (level.status === 'soon') side = '<span class="level-side">قادم</span>';
       else if (done) side = '<span class="level-side" style="color:var(--green)">' + ICON.check + '</span>';
       else if (!unlocked) side = '<span class="level-side">' + ICON.lock + '</span>';
-      else side = '<span class="level-side"><span class="mini-bar"><i style="width:' + levelPct(level) + '%"></i></span>' + levelPct(level) + '%</span>';
+      else side = '<span class="level-side"><span class="mini-bar"><i style="width:' + levelPct(level) + '%"></i></span>' + N(levelPct(level)) + '٪</span>';
 
       h += '<button class="' + cls + '" data-act="' + (unlocked && level.status !== 'soon' ? 'level' : 'locked-level') + '" data-level="' + level.id + '">' +
         '<span class="level-badge">' + esc(level.id) + '</span>' +
@@ -230,7 +222,7 @@
     var unlocked = levelUnlocked(level);
     var nl = nextLesson(level);
 
-    var h = topbar(level.id + ' · ' + level.title, 'المستوى ' + (levelIndex(level.id) + 1) + ' من ' + COURSE.length);
+    var h = topbar(level.id + ' · ' + level.title, 'المستوى ' + N(levelIndex(level.id) + 1) + ' من ' + N(COURSE.length));
     h += '<div class="back-row"><button class="back-btn" data-act="home">' + ICON.chev + ' المسار</button></div>';
 
     h += '<section class="card level-head">';
@@ -238,10 +230,10 @@
     h += '<p>' + esc(level.blurb) + '</p>';
     h += '<div class="hero-tags">' +
       (level.status === 'partial'
-        ? '<span class="pill yellow">' + readyLessons(level) + ' دروس جاهزة</span><span class="pill grey">والباقي بيضاف</span>'
-        : '<span class="pill">' + readyLessons(level) + ' درس</span><span class="pill green">المحتوى كامل</span>') +
+        ? '<span class="pill yellow">' + N(readyLessons(level)) + ' دروس جاهزة</span><span class="pill grey">والباقي بيضاف</span>'
+        : '<span class="pill">' + N(readyLessons(level)) + ' درس</span><span class="pill green">المحتوى كامل</span>') +
       '</div>';
-    h += '<div class="progress-wrap"><div class="progress-meta"><span>' + doneCount(level) + ' من ' + readyLessons(level) + ' دروس</span><span>' + levelPct(level) + '%</span></div><div class="bar"><i style="width:' + levelPct(level) + '%"></i></div></div>';
+    h += '<div class="progress-wrap"><div class="progress-meta"><span>' + N(doneCount(level)) + ' من ' + N(readyLessons(level)) + ' دروس</span><span>' + N(levelPct(level)) + '٪</span></div><div class="bar"><i style="width:' + levelPct(level) + '%"></i></div></div>';
     h += '</section>';
 
     if (!unlocked) {
@@ -249,7 +241,7 @@
       h += '<div class="note-box" style="margin-top:14px">' + ICON.lock + ' المستوى ده مقفول لحد ما تعدّي اختبار ' + esc(prev.id) + '.</div>';
     }
 
-    h += '<div class="section-title"><h2>الدروس</h2><span>' + doneCount(level) + '/' + readyLessons(level) + '</span></div>';
+    h += '<div class="section-title"><h2>الدروس</h2><span>' + N(doneCount(level)) + '/' + N(readyLessons(level)) + '</span></div>';
     (level.lessons || []).forEach(function (lesson, i) {
       var isDone = !!progress.done[lesson.id];
       var isNext = !isDone && unlocked && (!nl || nl.id === lesson.id);
@@ -384,7 +376,7 @@
     } else if (sess.step === 2) {
       var q = sess.questions[sess.qi];
       var total = sess.questions.length;
-      h += '<div class="progress-meta" style="margin-bottom:10px"><span>سؤال ' + (sess.qi + 1) + ' من ' + total + '</span><span>' + sess.right + ' صح</span></div>';
+      h += '<div class="progress-meta" style="margin-bottom:10px"><span>سؤال ' + N(sess.qi + 1) + ' من ' + N(total) + '</span><span>' + N(sess.right) + ' صح</span></div>';
       h += '<div class="bar" style="margin-bottom:16px"><i style="width:' + Math.round((sess.qi / total) * 100) + '%"></i></div>';
       h += '<div class="quiz-q">' + esc(q.q) + '</div>';
       if (q.sub) h += '<div class="quiz-sub">' + esc(q.sub) + '</div>';
@@ -407,9 +399,9 @@
 
     } else {
       var score = sess.questions.length ? Math.round((sess.right / sess.questions.length) * 100) : 0;
-      h += '<div class="result-card"><div class="score-ring" style="--p:' + score + '%"><b>' + score + '<small>%</small></b></div>';
+      h += '<div class="result-card"><div class="score-ring" style="--p:' + score + '%"><b>' + N(score) + '<small>٪</small></b></div>';
       h += '<h2>' + (score >= 60 ? 'الدرس خلص 👏' : 'خلّصت الدرس') + '</h2>';
-      h += '<p>' + sess.right + ' صح من ' + sess.questions.length + '. ' + (score >= 60 ? 'كمّل عادي.' : 'الأحسن تعيد الدرس مرة قبل ما تكمّل.') + '</p>';
+      h += '<p>' + N(sess.right) + ' صح من ' + N(sess.questions.length) + '. ' + (score >= 60 ? 'كمّل عادي.' : 'الأحسن تعيد الدرس مرة قبل ما تكمّل.') + '</p>';
       h += '<div class="result-actions">';
       var ls = level.lessons, idx = -1;
       ls.forEach(function (x, i) { if (x.id === l.id) idx = i; });
@@ -432,9 +424,9 @@
       var score = Math.round((sess.right / sess.questions.length) * 100);
       var passed = score >= PASS * 100;
       var next = COURSE[levelIndex(level.id) + 1];
-      h += '<div class="result-card"><div class="score-ring" style="--p:' + score + '%"><b>' + score + '<small>%</small></b></div>';
+      h += '<div class="result-card"><div class="score-ring" style="--p:' + score + '%"><b>' + N(score) + '<small>٪</small></b></div>';
       h += '<h2>' + (passed ? 'عدّيت! 🎉' : 'لسه محتاج مرة كمان') + '</h2>';
-      h += '<p>' + sess.right + ' صح من ' + sess.questions.length + '. ' +
+      h += '<p>' + N(sess.right) + ' صح من ' + N(sess.questions.length) + '. ' +
         (passed ? (next ? 'المستوى ' + next.id + ' اتفتح.' : 'خلّصت كل المحتوى المتاح.') : 'لازم ١٠ صح من ١٢ عشان تفتح ' + (next ? next.id : 'المستوى اللي بعده') + '.') + '</p>';
       h += '<div class="result-actions">';
       if (passed && next) h += '<button class="btn btn-primary btn-block" data-act="level" data-level="' + next.id + '">افتح ' + esc(next.id) + ' — ' + esc(next.title) + '</button>';
@@ -445,7 +437,7 @@
     }
 
     var q = sess.questions[sess.qi];
-    h += '<div class="progress-meta" style="margin-bottom:10px"><span>سؤال ' + (sess.qi + 1) + ' من ' + sess.questions.length + '</span><span>بدون تصحيح دلوقتي</span></div>';
+    h += '<div class="progress-meta" style="margin-bottom:10px"><span>سؤال ' + N(sess.qi + 1) + ' من ' + N(sess.questions.length) + '</span><span>بدون تصحيح دلوقتي</span></div>';
     h += '<div class="bar" style="margin-bottom:16px"><i style="width:' + Math.round((sess.qi / sess.questions.length) * 100) + '%"></i></div>';
     h += '<div class="quiz-q">' + esc(q.q) + '</div>';
     if (q.sub) h += '<div class="quiz-sub">' + esc(q.sub) + '</div>';
@@ -466,9 +458,8 @@
       '<button class="btn btn-soft btn-block" style="margin:10px 0 18px" data-act="speed">غيّر السرعة لـ ' + (progress.rate >= 1 ? 'بطيء' : 'عادي') + '</button>' +
       '<p><b>تثبيت على الموبايل:</b></p>' +
       '<ol><li>افتح اللينك في Chrome.</li><li>دوس على النقط التلاتة فوق.</li><li>اختار «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».</li></ol>' +
-      '<p style="margin-top:12px"><b>تقدمك:</b> ' + overallPct() + '% من الكورس · ' + Object.keys(progress.done).length + ' درس مكتمل</p>' +
+      '<p style="margin-top:12px"><b>تقدمك:</b> ' + N(overallPct()) + '٪ من الكورس · ' + N(Object.keys(progress.done).length) + ' درس مكتمل</p>' +
       '<button class="btn btn-ghost btn-block" style="margin-top:12px;color:var(--red)" data-act="reset">امسح التقدم وابدأ من الأول</button>';
-    localizeDigits(sheet.querySelector('.sheet-body'));
     sheet.hidden = false;
   }
 
@@ -481,7 +472,6 @@
     else if (view.name === 'lesson') html = renderLesson();
     else if (view.name === 'test') html = renderTest();
     app.innerHTML = html;
-    localizeDigits(app);
     window.scrollTo(0, 0);
   }
 
