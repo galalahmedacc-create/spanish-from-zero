@@ -174,7 +174,11 @@
     h += '<div class="hero-tags"><span class="pill">دروس قصيرة</span><span class="pill yellow">نطق مسموع</span><span class="pill green">تقدمك محفوظ</span></div>';
     h += '<div class="progress-wrap"><div class="progress-meta"><span>تقدمك في الكورس</span><span>' + N(pct) + '٪</span></div><div class="bar"><i style="width:' + pct + '%"></i></div></div>';
 
-    if (nl) {
+    var courseDone = COURSE.every(function (x) { return !!progress.tests[x.id]; });
+    if (courseDone) {
+      h += '<div class="note-box lilac" style="margin-bottom:12px">🎓 خلّصت المسار كله — ستين درس من A1 لـ C2. تقدر ترجع لأي درس في أي وقت من المسار تحت.</div>';
+      h += '<button class="btn btn-yellow btn-block" data-act="scroll-levels">شوف المسار كامل</button>';
+    } else if (nl) {
       h += '<button class="btn btn-primary btn-block" data-act="lesson" data-level="' + lv.id + '" data-lesson="' + nl.id + '">' +
         'كمّل: ' + esc(nl.title) + ' ←</button>';
     } else if (lv && lv.status !== 'soon' && allDone(lv)) {
