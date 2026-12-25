@@ -97,6 +97,18 @@
     });
     return total ? Math.round((done / total) * 100) : 0;
   }
+  var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+  function localizeDigits(root) {
+    if (!root) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function (t) {
+      if (/[0-9]/.test(t.nodeValue)) {
+        t.nodeValue = t.nodeValue.replace(/[0-9]/g, function (d) { return AR_DIGITS[+d]; });
+      }
+    });
+  }
   function toast(msg) {
     var el = document.getElementById('toast');
     el.textContent = msg;
@@ -224,9 +236,10 @@
     h += '<section class="card level-head">';
     h += '<h1>' + esc(level.id) + ' — ' + esc(level.title) + '</h1>';
     h += '<p>' + esc(level.blurb) + '</p>';
-    h += '<div class="hero-tags"><span class="pill">' + readyLessons(level) + ' درس</span>' +
-      (level.status === 'ready' ? '<span class="pill green">مكتمل المحتوى</span>' : '') +
-      (level.status === 'partial' ? '<span class="pill yellow">' + readyLessons(level) + ' دروس جاهزة دلوقتي</span>' : '') +
+    h += '<div class="hero-tags">' +
+      (level.status === 'partial'
+        ? '<span class="pill yellow">' + readyLessons(level) + ' دروس جاهزة</span><span class="pill grey">والباقي بيضاف</span>'
+        : '<span class="pill">' + readyLessons(level) + ' درس</span><span class="pill green">المحتوى كامل</span>') +
       '</div>';
     h += '<div class="progress-wrap"><div class="progress-meta"><span>' + doneCount(level) + ' من ' + readyLessons(level) + ' دروس</span><span>' + levelPct(level) + '%</span></div><div class="bar"><i style="width:' + levelPct(level) + '%"></i></div></div>';
     h += '</section>';
@@ -455,6 +468,7 @@
       '<ol><li>افتح اللينك في Chrome.</li><li>دوس على النقط التلاتة فوق.</li><li>اختار «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».</li></ol>' +
       '<p style="margin-top:12px"><b>تقدمك:</b> ' + overallPct() + '% من الكورس · ' + Object.keys(progress.done).length + ' درس مكتمل</p>' +
       '<button class="btn btn-ghost btn-block" style="margin-top:12px;color:var(--red)" data-act="reset">امسح التقدم وابدأ من الأول</button>';
+    localizeDigits(sheet.querySelector('.sheet-body'));
     sheet.hidden = false;
   }
 
@@ -467,6 +481,7 @@
     else if (view.name === 'lesson') html = renderLesson();
     else if (view.name === 'test') html = renderTest();
     app.innerHTML = html;
+    localizeDigits(app);
     window.scrollTo(0, 0);
   }
 
