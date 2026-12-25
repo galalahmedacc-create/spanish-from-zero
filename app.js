@@ -229,11 +229,15 @@
     h += '<h1>' + esc(level.id) + ' — ' + esc(level.title) + '</h1>';
     h += '<p>' + esc(level.blurb) + '</p>';
     h += '<div class="hero-tags">' +
-      (level.status === 'partial'
-        ? '<span class="pill yellow">' + N(readyLessons(level)) + ' دروس جاهزة</span><span class="pill grey">والباقي بيضاف</span>'
-        : '<span class="pill">' + N(readyLessons(level)) + ' درس</span><span class="pill green">المحتوى كامل</span>') +
+      (level.status === 'soon'
+        ? '<span class="pill grey">قادم</span><span class="pill">خطة جاهزة</span>'
+        : (level.status === 'partial'
+          ? '<span class="pill yellow">' + N(readyLessons(level)) + ' دروس جاهزة</span><span class="pill grey">والباقي بيضاف</span>'
+          : '<span class="pill">' + N(readyLessons(level)) + ' درس</span><span class="pill green">المحتوى كامل</span>')) +
       '</div>';
-    h += '<div class="progress-wrap"><div class="progress-meta"><span>' + N(doneCount(level)) + ' من ' + N(readyLessons(level)) + ' دروس</span><span>' + N(levelPct(level)) + '٪</span></div><div class="bar"><i style="width:' + levelPct(level) + '%"></i></div></div>';
+    if (level.status !== 'soon') {
+      h += '<div class="progress-wrap"><div class="progress-meta"><span>' + N(doneCount(level)) + ' من ' + N(readyLessons(level)) + ' دروس</span><span>' + N(levelPct(level)) + '٪</span></div><div class="bar"><i style="width:' + levelPct(level) + '%"></i></div></div>';
+    }
     h += '</section>';
 
     if (!unlocked) {
