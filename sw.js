@@ -1,17 +1,19 @@
 /* Cache-first service worker so the course opens offline after the first visit. */
-const CACHE = 'espanol-v8';
+const CACHE = 'espanol-v9';
 const ASSETS = [
   './',
   './index.html',
-  './style.css?v=8',
+  './style.css?v=9',
   './data-a1.js',
   './data-a1b.js',
   './data-a2.js',
   './data-a2b.js',
   './data-b1.js',
   './data-b1b.js',
+  './data-b2.js',
+  './data-b2b.js',
   './course.js',
-  './app.js?v=8',
+  './app.js?v=9',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
