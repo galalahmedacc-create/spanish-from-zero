@@ -412,7 +412,7 @@
 
     } else {
       var score = sess.questions.length ? Math.round((sess.right / sess.questions.length) * 100) : 0;
-      h += '<div class="result-card"><div class="score-ring" style="--p:' + score + '%"><b>' + N(score) + '٪</b></div>';
+      h += '<div class="result-card"><div class="score-ring" style="--p:' + score + '%"><b>' + N(score) + '</b></div>';
       h += '<h2>' + (score >= 60 ? 'الدرس خلص 👏' : 'خلّصت الدرس') + '</h2>';
       h += '<p>' + N(sess.right) + ' صح من ' + N(sess.questions.length) + '. ' + (score >= 60 ? 'كمّل عادي.' : 'الأحسن تعيد الدرس مرة قبل ما تكمّل.') + '</p>';
       h += '<div class="result-actions">';
@@ -437,7 +437,7 @@
       var score = Math.round((sess.right / sess.questions.length) * 100);
       var passed = score >= PASS * 100;
       var next = COURSE[levelIndex(level.id) + 1];
-      h += '<div class="result-card"><div class="score-ring" style="--p:' + score + '%"><b>' + N(score) + '٪</b></div>';
+      h += '<div class="result-card"><div class="score-ring" style="--p:' + score + '%"><b>' + N(score) + '</b></div>';
       h += '<h2>' + (passed ? 'عدّيت! 🎉' : 'لسه محتاج مرة كمان') + '</h2>';
       h += '<p>' + N(sess.right) + ' صح من ' + N(sess.questions.length) + '. ' +
         (passed ? (next ? 'المستوى ' + next.id + ' اتفتح.' : 'خلّصت كل المحتوى المتاح.') : 'لازم ١٠ صح من ١٢ عشان تفتح ' + (next ? next.id : 'المستوى اللي بعده') + '.') + '</p>';
