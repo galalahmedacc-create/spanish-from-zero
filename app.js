@@ -440,9 +440,10 @@
       h += '<div class="result-card"><div class="score-ring" style="--p:' + score + '%"><b>' + N(score) + '</b></div>';
       h += '<h2>' + (passed ? 'عدّيت! 🎉' : 'لسه محتاج مرة كمان') + '</h2>';
       h += '<p>' + N(sess.right) + ' صح من ' + N(sess.questions.length) + '. ' +
-        (passed ? (next ? 'المستوى ' + next.id + ' اتفتح.' : 'خلّصت كل المحتوى المتاح.') : 'لازم ١٠ صح من ١٢ عشان تفتح ' + (next ? next.id : 'المستوى اللي بعده') + '.') + '</p>';
+        (passed ? (next ? 'المستوى ' + next.id + ' اتفتح.' : 'مبروك — خلّصت الكورس كله من A1 لـ C2 🎓') : 'لازم ١٠ صح من ١٢ عشان تفتح ' + (next ? next.id : 'المستوى اللي بعده') + '.') + '</p>';
       h += '<div class="result-actions">';
       if (passed && next) h += '<button class="btn btn-primary btn-block" data-act="level" data-level="' + next.id + '">افتح ' + esc(next.id) + ' — ' + esc(next.title) + '</button>';
+      if (passed && !next) h += '<button class="btn btn-yellow btn-block" data-act="home">ارجع للمسار — الكورس خلص 🎉</button>';
       h += '<button class="btn btn-ghost btn-block" data-act="test" data-level="' + level.id + '">' + (passed ? 'أعيد الاختبار' : 'جرّب تاني') + '</button>';
       h += '<button class="btn btn-ghost btn-block" data-act="level" data-level="' + level.id + '">ارجع للدروس</button>';
       h += '</div></div>';
@@ -469,7 +470,7 @@
     sheet.querySelector('.sheet-body').innerHTML =
       '<p><b>سرعة النطق:</b> ' + speed + '</p>' +
       '<button class="btn btn-soft btn-block" style="margin:10px 0 18px" data-act="speed">غيّر السرعة لـ ' + (progress.rate >= 1 ? 'بطيء' : 'عادي') + '</button>' +
-      '<p><b>المحتوى دلوقتي:</b> A1 كامل (١٢ درس) · A2 (٨ دروس) · B1 لـ C2 خطتهم جاهزة والمحتوى بيتضاف.</p>' +
+      '<p><b>المحتوى دلوقتي:</b> المسار كامل من A1 لـ C2 — ٦٠ درس: A1 (١٢) · A2 (٨) · B1 (١٠) · B2 (١٠) · C1 (١٠) · C2 (١٠).</p>' +
       '<p style="margin-top:12px"><b>تثبيت على الموبايل:</b></p>' +
       '<ol><li>افتح اللينك في Chrome.</li><li>دوس على النقط التلاتة فوق.</li><li>اختار «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».</li></ol>' +
       '<p style="margin-top:12px"><b>تقدمك:</b> ' + N(overallPct()) + '٪ من الكورس · ' + N(Object.keys(progress.done).length) + ' درس مكتمل</p>' +
