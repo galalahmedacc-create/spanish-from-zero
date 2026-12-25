@@ -200,7 +200,7 @@
       else if (!unlocked) side = '<span class="level-side">' + ICON.lock + '</span>';
       else side = '<span class="level-side"><span class="mini-bar"><i style="width:' + levelPct(level) + '%"></i></span>' + N(levelPct(level)) + '٪</span>';
 
-      h += '<button class="' + cls + '" data-act="' + (unlocked && level.status !== 'soon' ? 'level' : 'locked-level') + '" data-level="' + level.id + '">' +
+      h += '<button class="' + cls + '" data-act="' + (unlocked || level.status === 'soon' ? 'level' : 'locked-level') + '" data-level="' + level.id + '">' +
         '<span class="level-badge">' + esc(level.id) + '</span>' +
         '<span class="level-main"><h3>' + esc(level.title) +
         (level.status === 'partial' ? ' <span class="pill grey">جزء منه جاهز</span>' : '') +
@@ -239,6 +239,15 @@
     if (!unlocked) {
       var prev = COURSE[levelIndex(level.id) - 1];
       h += '<div class="note-box" style="margin-top:14px">' + ICON.lock + ' المستوى ده مقفول لحد ما تعدّي اختبار ' + esc(prev.id) + '.</div>';
+    }
+
+    if (level.status === 'soon') {
+      h += '<div class="note-box" style="margin-top:14px">المحتوى ده لسه بيتجهز. دي خطة اللي هيغطيه، وهيتفتح لما يبقى جاهز — مش هتلاقي دروس ناقصة أو تمارين فاضية.</div>';
+      h += '<div class="section-title"><h2>الخطة</h2><span>' + N((level.outline || []).length) + ' محاور</span></div>';
+      h += '<div class="grammar-box"><ul style="display:flex;flex-direction:column;gap:9px">';
+      (level.outline || []).forEach(function (o) { h += '<li style="font-size:13.5px;color:var(--ink-2)">• ' + esc(o) + '</li>'; });
+      h += '</ul></div>';
+      return h;
     }
 
     h += '<div class="section-title"><h2>الدروس</h2><span>' + N(doneCount(level)) + '/' + N(readyLessons(level)) + '</span></div>';
@@ -456,7 +465,8 @@
     sheet.querySelector('.sheet-body').innerHTML =
       '<p><b>سرعة النطق:</b> ' + speed + '</p>' +
       '<button class="btn btn-soft btn-block" style="margin:10px 0 18px" data-act="speed">غيّر السرعة لـ ' + (progress.rate >= 1 ? 'بطيء' : 'عادي') + '</button>' +
-      '<p><b>تثبيت على الموبايل:</b></p>' +
+      '<p><b>المحتوى دلوقتي:</b> A1 كامل (١٢ درس) · A2 (٨ دروس) · B1 لـ C2 خطتهم جاهزة والمحتوى بيتضاف.</p>' +
+      '<p style="margin-top:12px"><b>تثبيت على الموبايل:</b></p>' +
       '<ol><li>افتح اللينك في Chrome.</li><li>دوس على النقط التلاتة فوق.</li><li>اختار «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».</li></ol>' +
       '<p style="margin-top:12px"><b>تقدمك:</b> ' + N(overallPct()) + '٪ من الكورس · ' + N(Object.keys(progress.done).length) + ' درس مكتمل</p>' +
       '<button class="btn btn-ghost btn-block" style="margin-top:12px;color:var(--red)" data-act="reset">امسح التقدم وابدأ من الأول</button>';
@@ -516,7 +526,7 @@
     if (act === 'level') {
       var lid = el.getAttribute('data-level');
       var lv = levelById(lid);
-      if (lv && lv.status === 'soon') { toast('المستوى ده لسه بيتجهز.'); return; }
+      if (lv && lv.status === 'soon') { go({ name: 'level', level: lid }); return; }
       if (lv && !levelUnlocked(lv)) { toast('المستوى ده مقفول — عدّي اختبار ' + COURSE[levelIndex(lid) - 1].id + ' الأول.'); return; }
       go({ name: 'level', level: lid });
       return;
