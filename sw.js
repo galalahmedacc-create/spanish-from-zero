@@ -1,15 +1,15 @@
 /* Cache-first service worker so the course opens offline after the first visit. */
-const CACHE = 'espanol-v1';
+const CACHE = 'espanol-v2';
 const ASSETS = [
   './',
   './index.html',
-  './style.css',
+  './style.css?v=2',
   './data-a1.js',
   './data-a1b.js',
   './data-a2.js',
   './data-a2b.js',
   './course.js',
-  './app.js',
+  './app.js?v=2',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
@@ -37,7 +37,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== location.origin) return;
 
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((hit) => {
+    caches.match(req).then((hit) => {
       if (hit) return hit;
       return fetch(req).then((res) => {
         if (res && res.ok) {
