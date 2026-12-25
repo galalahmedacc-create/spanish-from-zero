@@ -256,7 +256,7 @@
       var isNext = !isDone && unlocked && (!nl || nl.id === lesson.id);
       var cls = 'lesson-row' + (isDone ? ' is-done' : '') + (isNext ? ' is-next' : '') + (unlocked ? '' : ' is-locked');
       h += '<button class="' + cls + '" data-act="lesson" data-level="' + level.id + '" data-lesson="' + lesson.id + '">' +
-        '<span class="lesson-num">' + (isDone ? ICON.check : (i + 1)) + '</span>' +
+        '<span class="lesson-num">' + (isDone ? ICON.check : N(i + 1)) + '</span>' +
         '<span class="lesson-info"><b>' + esc(lesson.title) + '</b><span>' + esc(lesson.goal) + '</span></span>' +
         '<span class="chev">' + ICON.chev + '</span></button>';
     });
